@@ -57,13 +57,13 @@ export default function Footer() {
           <Link to="/" className="flex items-center space-x-2 mb-4">
             <img
               src={logo}
-              alt="Logo RIK PPNS"
+              alt="Logo Sakip PPNS"
               className="h-10 w-10 object-contain"
             />
-            <span className="font-bold text-lg">RIK PPNS</span>
+            <span className="font-bold text-lg">SAKIP PPNS</span>
           </Link>
           <p className="text-sm leading-relaxed">
-            RIK PPNS menyediakan layanan aset, pelatihan, dan inovasi untuk
+            Sakip PPNS menyediakan layanan aset, pelatihan, dan inovasi untuk
             mendukung kebutuhan pendidikan, riset, dan industri.
           </p>
         </div>
@@ -106,7 +106,7 @@ export default function Footer() {
           <ul className="text-sm space-y-2">
             <li>📍 Jl. Teknik Kimia, Surabaya</li>
             <li>📞 (031) 123-4567</li>
-            <li>✉️ rik@ppns.ac.id</li>
+            <li>✉️ sakip@ppns.ac.id</li>
           </ul>
 
           <div className="flex space-x-4 mt-4">
@@ -139,7 +139,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-600 text-center py-4 text-sm">
-        © {new Date().getFullYear()} RIK PPNS. All rights reserved.
+        © {new Date().getFullYear()} SAKIP PPNS. All rights reserved.
       </div>
     </footer>
   );

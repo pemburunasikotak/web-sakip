@@ -41,26 +41,35 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="bg-white shadow-md fixed w-full top-0 z-50">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-         <Link to="/" className="flex items-center space-x-2">
-          <img
-            src={logo}
-            alt="Logo RIK PPNS"
-            className="h-10 w-10 object-contain"
-          />
-          <span className="text-blue-900 font-bold text-lg">RIK PPNS</span>
-        </Link>
+    <nav className="bg-blue-900 text-white shadow-md fixed w-full top-0 z-50">
+      <div className="container mx-auto px-6 py-3 flex flex-col md:flex-row justify-between items-center">
+        {/* Baris pertama: Logo dan Menu */}
+        <div className="flex items-center justify-between w-full md:w-auto">
+          <Link to="/" className="flex items-center space-x-2">
+            <img
+              src={logo}
+              alt="Logo Sakip PPNS"
+              className="h-12 w-12 object-contain"
+            />
+            <span className="text-white font-bold text-xl">SAKIP PPNS</span>
+          </Link>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden text-white"
+          >
+            ☰
+          </button>
+        </div>
+
+        {/* Baris pertama: Menu Utama */}
         <div
-          className="hidden md:flex space-x-6 text-blue-900 font-semibold items-center relative"
+          className="hidden md:flex space-x-8 text-white font-semibold items-center relative"
           ref={dropdownRef}
         >
           <NavLink
             to="/home"
             className={({ isActive }) =>
-              `hover:text-blue-600 ${
-                isActive ? "border-b-2 border-blue-600 pb-1" : ""
-              }`
+              `hover:text-blue-400 ${isActive ? "border-b-2 border-blue-400 pb-1" : ""}`
             }
           >
             Beranda
@@ -71,9 +80,9 @@ export default function Navbar() {
               onClick={() =>
                 setIsDropdownOpen(isDropdownOpen === "about" ? null : "about")
               }
-              className="hover:text-blue-600 flex items-center focus:outline-none"
+              className="hover:text-blue-400 flex items-center focus:outline-none"
             >
-              Tentang Kami ▾
+              Rencana Induk Pengembangan ▾
             </button>
             {isDropdownOpen === "about" && (
               <div className="absolute left-0 mt-2 w-56 bg-white border rounded-lg shadow-lg py-2 z-50">
@@ -81,7 +90,7 @@ export default function Navbar() {
                   <HashLink
                     key={item.href}
                     smooth
-                    to={`/about${item.href}`} // contoh: /about#about-sambutan
+                    to={`/about${item.href}`} 
                     className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
                   >
                     {item.label}
@@ -98,7 +107,7 @@ export default function Navbar() {
                   isDropdownOpen === "layanan" ? null : "layanan"
                 )
               }
-              className="hover:text-blue-600 flex items-center focus:outline-none"
+              className="hover:text-blue-400 flex items-center focus:outline-none"
             >
               Layanan ▾
             </button>
@@ -108,7 +117,7 @@ export default function Navbar() {
                   <HashLink
                     key={item.href}
                     smooth
-                    to={`/services${item.href}`} // contoh: /about#about-sambutan
+                    to={`/services${item.href}`} 
                     className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
                   >
                     {item.label}
@@ -121,9 +130,7 @@ export default function Navbar() {
           <NavLink
             to="/innovation"
             className={({ isActive }) =>
-              `hover:text-blue-600 ${
-                isActive ? "border-b-2 border-blue-600 pb-1" : ""
-              }`
+              `hover:text-blue-400 ${isActive ? "border-b-2 border-blue-400 pb-1" : ""}`
             }
           >
             Produk Inovasi
@@ -132,27 +139,29 @@ export default function Navbar() {
           <NavLink
             to="/contact"
             className={({ isActive }) =>
-              `hover:text-blue-600 ${
-                isActive ? "border-b-2 border-blue-600 pb-1" : ""
-              }`
+              `hover:text-blue-400 ${isActive ? "border-b-2 border-blue-400 pb-1" : ""}`
             }
           >
             Kontak Kami
           </NavLink>
         </div>
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-blue-900"
-        >
-          ☰
-        </button>
       </div>
+
+      {/* Baris kedua: Informasi Kontak */}
+      {/* <div className="bg-blue-800 text-white py-2 md:flex justify-between items-center container mx-auto px-6 hidden">
+        <div className="flex space-x-6 text-sm">
+          <span>Jl. Teknik Kimia, Kampus ITS Sukolilo Surabaya, Jawa Timur</span>
+          <span>humas@ppns.ac.id</span>
+          <span>031-5947186 (08.00-16.00 WIB)</span>
+        </div>
+      </div> */}
+
       {isOpen && (
-        <div className="md:hidden bg-white px-4 py-2 space-y-2">
+        <div className="md:hidden bg-blue-900 text-white px-4 py-2 space-y-2">
           <NavLink
             to="/home"
             className={({ isActive }) =>
-              `block ${isActive ? "border-b-2 border-blue-600 pb-1" : ""}`
+              `block ${isActive ? "border-b-2 border-blue-400 pb-1" : ""}`
             }
           >
             Beranda
@@ -166,7 +175,7 @@ export default function Navbar() {
                   key={item.href}
                   to={`/about${item.href}`}
                   className={({ isActive }) =>
-                    `block py-1 ${isActive ? "text-blue-600 font-bold" : ""}`
+                    `block py-1 ${isActive ? "text-blue-400 font-bold" : ""}`
                   }
                 >
                   {item.label}
@@ -183,7 +192,7 @@ export default function Navbar() {
                   key={item.href}
                   to={`/services${item.href}`}
                   className={({ isActive }) =>
-                    `block py-1 ${isActive ? "text-blue-600 font-bold" : ""}`
+                    `block py-1 ${isActive ? "text-blue-400 font-bold" : ""}`
                   }
                 >
                   {item.label}
@@ -195,7 +204,7 @@ export default function Navbar() {
           <NavLink
             to="/innovation"
             className={({ isActive }) =>
-              `block ${isActive ? "border-b-2 border-blue-600 pb-1" : ""}`
+              `block ${isActive ? "border-b-2 border-blue-400 pb-1" : ""}`
             }
           >
             Produk Inovasi
@@ -203,7 +212,7 @@ export default function Navbar() {
           <NavLink
             to="/contact"
             className={({ isActive }) =>
-              `block ${isActive ? "border-b-2 border-blue-600 pb-1" : ""}`
+              `block ${isActive ? "border-b-2 border-blue-400 pb-1" : ""}`
             }
           >
             Kontak Kami

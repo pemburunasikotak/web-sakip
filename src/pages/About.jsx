@@ -8,7 +8,7 @@ export default function About() {
             Tentang Kami
           </h1>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-            Mengenal lebih dekat tentang RIK PPNS, visi & misi kami, serta
+            Mengenal lebih dekat tentang Sakip PPNS, visi & misi kami, serta
             struktur organisasi yang mendukung keberlangsungan layanan.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function About() {
           Struktur Organisasi
         </h2>
         <p className="text-gray-700 leading-relaxed mb-6">
-          Struktur organisasi RIK PPNS dirancang untuk mendukung kolaborasi yang
+          Struktur organisasi SAKIP PPNS dirancang untuk mendukung kolaborasi yang
           efektif antara berbagai unit layanan, laboratorium, dan divisi
           pengembangan inovasi.
         </p>

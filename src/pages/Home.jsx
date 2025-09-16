@@ -41,7 +41,7 @@ export default function Home() {
         {/* Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-6">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">
-            Selamat Datang di RIK PPNS
+            Selamat Datang di SAKIP PPNS
           </h1>
           <p className="text-lg md:text-xl mb-8 max-w-2xl">
             Kami menyediakan layanan aset, pelatihan, dan inovasi untuk
